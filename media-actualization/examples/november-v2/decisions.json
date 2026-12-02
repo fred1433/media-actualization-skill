@@ -1,0 +1,27 @@
+[
+  {
+    "action": "use_row_level",
+    "by": "Account lead",
+    "at": "2026-12-01T16:10:00Z"
+  },
+  {
+    "action": "attach_document",
+    "document": "gads-bill-details",
+    "by": "Account lead",
+    "at": "2026-12-01T16:20:00Z"
+  },
+  {
+    "action": "remove_line",
+    "line": "ttd-data",
+    "by": "Account lead",
+    "at": "2026-12-01T16:24:00Z"
+  },
+  {
+    "action": "map_campaign",
+    "source_id": "meta-crv",
+    "campaign_id": "23851044299",
+    "line": "meta",
+    "by": "Account lead",
+    "at": "2026-12-01T16:31:00Z"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "period": {
+    "start": "2026-11-01",
+    "end": "2026-11-30",
+    "label": "November 2026"
+  },
+  "client": {
+    "id": "CRV",
+    "name": "Corvane Security (fictional)"
+  },
+  "row_cap_default": 500,
+  "sources": [
+    {
+      "id": "meta-crv",
+      "label": "Meta Ads",
+      "line": "meta",
+      "timezone": "America/Los_Angeles",
+      "report": "prepare_data, campaign by day",
+      "cost_field": "Amount spent (custom field, assumed)",
+      "pulled_at": "2026-12-01T14:05:00Z",
+      "expected": true
+    },
+    {
+      "id": "gads-crv",
+      "label": "Google Ads",
+      "line": "gads",
+      "timezone": "America/New_York",
+      "report": "prepare_data, campaign by day",
+      "cost_field": "Cost (custom field, assumed)",
+      "pulled_at": "2026-12-01T14:06:00Z",
+      "expected": true
+    },
+    {
+      "id": "ttd-crv",
+      "label": "The Trade Desk",
+      "line": "ttd",
+      "timezone": "UTC",
+      "report": "prepare_data, campaign by day",
+      "cost_field": "Advertiser Total Cost",
+      "pulled_at": "2026-12-01T14:08:00Z",
+      "expected": true
+    }
+  ],
+  "documents": [
+    {
+      "id": "gads-invoice",
+      "label": "Google Ads invoice (Invoice report)",
+      "status": "received",
+      "file": "google_invoice.csv"
+    },
+    {
+      "id": "gads-bill-details",
+      "label": "Google Ads bill details, credit lines",
+      "status": "on_request",
+      "file": "documents/google_bill_details.csv"
+    },
+    {
+      "id": "ttd-invoice",
+      "label": "The Trade Desk month-end invoice",
+      "status": "awaited"
+    }
+  ]
+}

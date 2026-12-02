@@ -1,0 +1,584 @@
+Date,Connector,Connector name,Data Source name,Data Source id,Currency,Campaign ID,Campaign Name,Cost
+2026-11-01,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,65.96
+2026-11-01,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,98.78
+2026-11-01,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,56.96
+2026-11-01,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,89.83
+2026-11-01,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,91.44
+2026-11-01,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,50.73
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,53.29
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,106.69
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,95.61
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,102.00
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,86.85
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,113.66
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,78.30
+2026-11-01,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,44.28
+2026-11-01,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,132.13
+2026-11-01,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,121.93
+2026-11-01,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,67.45
+2026-11-01,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,59.83
+2026-11-01,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,43.82
+2026-11-02,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,95.39
+2026-11-02,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,122.73
+2026-11-02,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,75.37
+2026-11-02,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,140.86
+2026-11-02,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,106.26
+2026-11-02,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,75.78
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,61.19
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,150.09
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,111.93
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,125.62
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,96.61
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,146.55
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,107.56
+2026-11-02,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,55.65
+2026-11-02,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,162.35
+2026-11-02,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,129.19
+2026-11-02,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,83.73
+2026-11-02,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,61.44
+2026-11-02,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,66.61
+2026-11-03,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,97.48
+2026-11-03,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,106.45
+2026-11-03,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,84.55
+2026-11-03,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,139.03
+2026-11-03,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,94.63
+2026-11-03,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,67.20
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,63.68
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,154.31
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,142.14
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,129.40
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,112.91
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,134.62
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,86.88
+2026-11-03,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,72.70
+2026-11-03,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,147.53
+2026-11-03,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,140.58
+2026-11-03,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,73.31
+2026-11-03,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,64.46
+2026-11-03,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,60.98
+2026-11-04,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,82.90
+2026-11-04,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,119.99
+2026-11-04,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,89.21
+2026-11-04,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,132.38
+2026-11-04,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,111.47
+2026-11-04,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,78.35
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,57.98
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,135.35
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,114.65
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,124.81
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,104.09
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,130.88
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,90.35
+2026-11-04,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,65.31
+2026-11-04,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,144.31
+2026-11-04,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,150.14
+2026-11-04,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,82.84
+2026-11-04,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,63.30
+2026-11-04,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,53.66
+2026-11-05,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,86.19
+2026-11-05,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,111.59
+2026-11-05,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,70.17
+2026-11-05,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,115.25
+2026-11-05,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,110.11
+2026-11-05,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,77.62
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,69.24
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,130.98
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,144.80
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,124.74
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,106.52
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,145.87
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,96.62
+2026-11-05,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,68.25
+2026-11-05,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,141.15
+2026-11-05,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,157.54
+2026-11-05,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,77.81
+2026-11-05,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,60.30
+2026-11-05,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,55.45
+2026-11-06,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,94.84
+2026-11-06,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,105.78
+2026-11-06,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,79.80
+2026-11-06,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,133.02
+2026-11-06,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,103.97
+2026-11-06,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,74.70
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,61.55
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,147.32
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,126.51
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,115.74
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,94.51
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,129.09
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,93.52
+2026-11-06,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,59.51
+2026-11-06,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,157.39
+2026-11-06,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,135.06
+2026-11-06,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,75.23
+2026-11-06,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,64.06
+2026-11-06,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,54.42
+2026-11-07,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,79.80
+2026-11-07,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,96.77
+2026-11-07,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,54.88
+2026-11-07,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,85.04
+2026-11-07,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,75.43
+2026-11-07,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,54.54
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,46.10
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,107.69
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,105.45
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,91.99
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,86.56
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,113.93
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,80.45
+2026-11-07,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,44.41
+2026-11-07,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,133.59
+2026-11-07,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,105.46
+2026-11-07,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,72.74
+2026-11-07,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,59.55
+2026-11-07,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,49.67
+2026-11-08,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,82.97
+2026-11-08,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,84.49
+2026-11-08,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,71.13
+2026-11-08,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,95.77
+2026-11-08,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,87.41
+2026-11-08,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,58.36
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,46.06
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,125.24
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,106.43
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,82.44
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,68.73
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,92.52
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,65.30
+2026-11-08,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,49.74
+2026-11-08,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,128.74
+2026-11-08,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,112.06
+2026-11-08,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,66.08
+2026-11-08,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,60.34
+2026-11-08,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,50.15
+2026-11-09,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,104.11
+2026-11-09,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,110.96
+2026-11-09,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,77.32
+2026-11-09,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,136.74
+2026-11-09,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,99.59
+2026-11-09,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,84.31
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,58.81
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,165.76
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,114.89
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,104.73
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,104.58
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,131.29
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,93.78
+2026-11-09,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,63.97
+2026-11-09,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,158.60
+2026-11-09,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,158.25
+2026-11-09,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,79.43
+2026-11-09,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,61.18
+2026-11-09,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,56.03
+2026-11-10,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,90.00
+2026-11-10,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,107.48
+2026-11-10,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,88.82
+2026-11-10,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,135.94
+2026-11-10,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,99.15
+2026-11-10,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,76.24
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,67.33
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,131.83
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,143.96
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,131.16
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,110.79
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,119.63
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,89.20
+2026-11-10,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,68.61
+2026-11-10,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,145.84
+2026-11-10,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,149.53
+2026-11-10,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,92.01
+2026-11-10,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,69.95
+2026-11-10,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,61.51
+2026-11-11,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,101.06
+2026-11-11,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,105.49
+2026-11-11,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,82.66
+2026-11-11,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,137.02
+2026-11-11,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,117.04
+2026-11-11,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,72.94
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,53.45
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,129.92
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,112.63
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,107.85
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,97.00
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,119.41
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,99.43
+2026-11-11,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,70.84
+2026-11-11,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,162.46
+2026-11-11,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,147.65
+2026-11-11,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,88.67
+2026-11-11,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,70.04
+2026-11-11,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,55.08
+2026-11-12,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,85.45
+2026-11-12,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,100.28
+2026-11-12,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,77.35
+2026-11-12,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,129.55
+2026-11-12,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,92.83
+2026-11-12,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,82.48
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,62.55
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,132.95
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,114.05
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,109.01
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,91.73
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,137.65
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,110.35
+2026-11-12,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,72.85
+2026-11-12,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,148.56
+2026-11-12,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,156.82
+2026-11-12,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,72.28
+2026-11-12,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,68.27
+2026-11-12,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,64.73
+2026-11-13,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,101.98
+2026-11-13,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,123.34
+2026-11-13,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,81.98
+2026-11-13,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,118.23
+2026-11-13,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,106.53
+2026-11-13,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,72.90
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,60.09
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,152.51
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,136.51
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,118.10
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,89.48
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,146.69
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,94.06
+2026-11-13,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,66.47
+2026-11-13,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,177.62
+2026-11-13,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,149.27
+2026-11-13,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,73.43
+2026-11-13,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,61.00
+2026-11-13,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,66.61
+2026-11-14,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,66.62
+2026-11-14,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,99.38
+2026-11-14,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,67.87
+2026-11-14,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,94.65
+2026-11-14,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,88.73
+2026-11-14,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,52.58
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,52.95
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,115.53
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,95.82
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,90.31
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,77.35
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,103.17
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,67.63
+2026-11-14,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,53.22
+2026-11-14,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,137.49
+2026-11-14,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,105.75
+2026-11-14,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,73.10
+2026-11-14,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,50.07
+2026-11-14,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,40.67
+2026-11-15,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,73.96
+2026-11-15,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,94.87
+2026-11-15,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,62.18
+2026-11-15,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,98.37
+2026-11-15,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,88.92
+2026-11-15,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,61.42
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,42.74
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,122.97
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,91.70
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,82.48
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,88.61
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,92.92
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,86.24
+2026-11-15,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,52.45
+2026-11-15,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,133.90
+2026-11-15,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,101.15
+2026-11-15,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,71.71
+2026-11-15,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,55.17
+2026-11-15,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,43.69
+2026-11-16,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,87.33
+2026-11-16,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,117.45
+2026-11-16,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,70.79
+2026-11-16,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,129.00
+2026-11-16,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,101.28
+2026-11-16,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,79.95
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,67.94
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,158.33
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,138.11
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,116.69
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,112.94
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,142.85
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,108.98
+2026-11-16,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,62.78
+2026-11-16,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,156.89
+2026-11-16,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,141.42
+2026-11-16,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,76.03
+2026-11-16,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,67.45
+2026-11-16,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,51.06
+2026-11-17,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,100.80
+2026-11-17,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,109.30
+2026-11-17,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,72.83
+2026-11-17,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,136.58
+2026-11-17,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,95.38
+2026-11-17,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,83.88
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,67.93
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,131.55
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,129.90
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,107.37
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,98.83
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,149.12
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,102.83
+2026-11-17,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,64.71
+2026-11-17,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,138.03
+2026-11-17,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,144.71
+2026-11-17,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,87.35
+2026-11-17,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,74.36
+2026-11-17,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,61.13
+2026-11-18,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,83.64
+2026-11-18,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,108.62
+2026-11-18,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,77.16
+2026-11-18,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,128.88
+2026-11-18,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,91.53
+2026-11-18,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,69.72
+2026-11-18,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,46.36
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,54.66
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,153.46
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,134.39
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,132.29
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,94.30
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,136.22
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,91.83
+2026-11-18,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,72.29
+2026-11-18,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,146.12
+2026-11-18,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,143.76
+2026-11-18,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,93.50
+2026-11-18,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,59.62
+2026-11-18,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,65.55
+2026-11-19,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,103.37
+2026-11-19,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,104.04
+2026-11-19,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,79.67
+2026-11-19,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,122.18
+2026-11-19,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,106.81
+2026-11-19,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,64.01
+2026-11-19,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,48.04
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,55.28
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,128.14
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,126.90
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,121.88
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,94.37
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,119.12
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,85.41
+2026-11-19,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,62.52
+2026-11-19,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,168.96
+2026-11-19,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,155.01
+2026-11-19,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,74.75
+2026-11-19,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,58.65
+2026-11-19,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,58.61
+2026-11-20,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,95.48
+2026-11-20,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,123.21
+2026-11-20,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,78.17
+2026-11-20,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,131.99
+2026-11-20,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,92.77
+2026-11-20,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,79.18
+2026-11-20,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,41.66
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,68.35
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,136.07
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,120.19
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,125.61
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,101.28
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,143.14
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,103.62
+2026-11-20,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,61.65
+2026-11-20,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,147.64
+2026-11-20,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,127.13
+2026-11-20,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,77.93
+2026-11-20,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,76.13
+2026-11-20,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,61.48
+2026-11-21,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,79.36
+2026-11-21,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,93.49
+2026-11-21,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,65.12
+2026-11-21,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,93.80
+2026-11-21,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,83.96
+2026-11-21,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,54.67
+2026-11-21,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,29.97
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,53.28
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,126.92
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,114.35
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,84.74
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,87.87
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,98.47
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,85.05
+2026-11-21,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,44.45
+2026-11-21,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,105.62
+2026-11-21,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,105.81
+2026-11-21,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,65.73
+2026-11-21,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,59.79
+2026-11-21,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,43.21
+2026-11-22,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,70.77
+2026-11-22,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,85.81
+2026-11-22,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,65.78
+2026-11-22,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,97.92
+2026-11-22,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,80.31
+2026-11-22,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,61.97
+2026-11-22,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,37.07
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,45.74
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,127.49
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,105.41
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,98.00
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,78.30
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,96.28
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,83.80
+2026-11-22,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,48.68
+2026-11-22,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,122.71
+2026-11-22,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,107.86
+2026-11-22,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,70.89
+2026-11-22,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,51.77
+2026-11-22,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,40.56
+2026-11-23,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,104.46
+2026-11-23,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,110.22
+2026-11-23,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,73.96
+2026-11-23,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,130.38
+2026-11-23,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,103.79
+2026-11-23,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,79.79
+2026-11-23,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,37.30
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,56.56
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,160.39
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,113.70
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,112.93
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,106.60
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,132.10
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,94.44
+2026-11-23,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,58.73
+2026-11-23,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,164.37
+2026-11-23,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,139.76
+2026-11-23,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,95.74
+2026-11-23,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,70.38
+2026-11-23,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,59.00
+2026-11-24,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,95.99
+2026-11-24,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,116.84
+2026-11-24,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,78.05
+2026-11-24,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,133.55
+2026-11-24,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,99.24
+2026-11-24,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,80.11
+2026-11-24,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,39.23
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,56.32
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,155.52
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,118.03
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,106.95
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,93.30
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,132.87
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,107.46
+2026-11-24,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,65.84
+2026-11-24,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,170.75
+2026-11-24,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,134.56
+2026-11-24,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,82.49
+2026-11-24,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,69.70
+2026-11-24,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,60.52
+2026-11-25,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,102.09
+2026-11-25,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,106.93
+2026-11-25,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,75.23
+2026-11-25,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,108.79
+2026-11-25,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,110.32
+2026-11-25,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,67.82
+2026-11-25,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,44.66
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,59.27
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,138.66
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,114.65
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,116.14
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,111.07
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,138.22
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,104.85
+2026-11-25,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,59.10
+2026-11-25,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,158.48
+2026-11-25,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,134.92
+2026-11-25,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,94.83
+2026-11-25,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,73.39
+2026-11-25,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,65.26
+2026-11-26,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,81.38
+2026-11-26,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,113.49
+2026-11-26,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,78.42
+2026-11-26,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,123.02
+2026-11-26,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,88.60
+2026-11-26,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,82.61
+2026-11-26,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,40.07
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,61.64
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,135.07
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,115.92
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,109.85
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,89.50
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,127.39
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,97.36
+2026-11-26,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,72.78
+2026-11-26,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,139.22
+2026-11-26,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,142.89
+2026-11-26,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,73.00
+2026-11-26,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,66.15
+2026-11-26,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,56.87
+2026-11-27,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,103.36
+2026-11-27,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,120.01
+2026-11-27,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,90.08
+2026-11-27,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,132.57
+2026-11-27,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,113.14
+2026-11-27,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,64.76
+2026-11-27,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,47.95
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,57.56
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,163.52
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,146.46
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,107.33
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,97.32
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,133.44
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,88.01
+2026-11-27,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,62.56
+2026-11-27,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,177.93
+2026-11-27,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,153.43
+2026-11-27,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,88.10
+2026-11-27,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,76.47
+2026-11-27,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,63.49
+2026-11-28,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,75.51
+2026-11-28,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,96.03
+2026-11-28,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,70.39
+2026-11-28,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,89.96
+2026-11-28,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,78.46
+2026-11-28,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,62.27
+2026-11-28,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,30.75
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,47.18
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,100.38
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,109.38
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,89.06
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,74.65
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,90.58
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,76.74
+2026-11-28,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,54.77
+2026-11-28,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,138.29
+2026-11-28,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,114.50
+2026-11-28,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,65.02
+2026-11-28,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,48.72
+2026-11-28,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,45.57
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,65.88
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,97.68
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,56.37
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,95.92
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,70.38
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,65.07
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,37.80
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,51.60
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,118.68
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,110.53
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,90.24
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,72.66
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,108.02
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,68.38
+2026-11-29,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,46.17
+2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,132.19
+2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,113.41
+2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,63.24
+2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,47.05
+2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,47.98
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,85.59
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,125.60
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,91.18
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,108.67
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,93.58
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,64.75
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,47.80
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020311,CRV_GADS_Search_Brand,58.14
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020312,CRV_GADS_Search_ZeroTrust,132.92
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020313,CRV_GADS_Search_Competitor,118.31
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020314,CRV_GADS_PMax_ThreatReport,122.72
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020315,CRV_GADS_YouTube_Demand,98.42
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020316,CRV_GADS_Search_SIEM,127.35
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020317,CRV_GADS_Search_XDR,89.98
+2026-11-30,google_ads,Google Ads,Corvane / Google Ads,gads-crv,USD,19020318,CRV_GADS_Demand_CaseStudy,58.61
+2026-11-30,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k1,CRV_TTD_ABM_Bombora_Intent,137.99
+2026-11-30,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k2,CRV_TTD_CTV_Awareness,156.40
+2026-11-30,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,83.38
+2026-11-30,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,77.51
+2026-11-30,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,59.41

@@ -1,0 +1,52 @@
+{
+  "id": "SAMPLE-IO-CRV-2611",
+  "title": "Sample agreement",
+  "signed": false,
+  "client": "Corvane Security (fictional)",
+  "period": {
+    "start": "2026-11-01",
+    "end": "2026-11-30"
+  },
+  "currency": "USD",
+  "currency_conversion": "none",
+  "lines": [
+    {
+      "line": "meta",
+      "label": "Meta Ads",
+      "source_id": "meta-crv",
+      "cap_cents": 1900000,
+      "clause": "2.1"
+    },
+    {
+      "line": "gads",
+      "label": "Google Ads",
+      "source_id": "gads-crv",
+      "cap_cents": 2700000,
+      "clause": "2.1"
+    },
+    {
+      "line": "ttd",
+      "label": "The Trade Desk",
+      "source_id": "ttd-crv",
+      "cap_cents": 1600000,
+      "clause": "2.1"
+    }
+  ],
+  "fee": {
+    "rate_basis_points": 1000,
+    "basis": "billable media",
+    "clause": "4.1"
+  },
+  "cost_metric_includes": {
+    "ttd-crv": [
+      "licensed data"
+    ]
+  },
+  "clauses": {
+    "2.1": "Monthly media caps per platform as listed. Spend above a cap is billed only with the client's written approval.",
+    "3.2": "The Trade Desk is billed at Advertiser Total Cost, read as TTD's Total Cost: Media Spend, which includes licensed data, plus Fees. No separate data charge.",
+    "3.4": "Platform credits are passed back for the month of service they relate to. They are never offset against another month's delivery.",
+    "4.1": "Agency fee: 10% of billable media.",
+    "5.1": "Amounts are in USD. The agreement provides no currency conversion."
+  }
+}
