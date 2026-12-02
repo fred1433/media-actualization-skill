@@ -8,11 +8,12 @@
         "cap",
         "missing_from",
         "missing_to",
-        "gap"
+        "gap",
+        "missing_unmapped"
       ],
-      "hypothesis": "The draft stopped exactly at the tool's default row limit, and every row it never saw sits at the end of the month. That pattern points to a cut table, not to lower delivery. The row-level replay covers every expected source, so the replayed figures are the ones to keep.",
+      "hypothesis": "The draft stopped exactly at the tool's default row limit, and every row it never saw sits at the end of the month. That pattern points to a cut table, not to lower delivery. A few of those rows belong to the campaign the mapping table does not know: the same rows, seen from another exception, not another gap. The row-level replay covers every expected source, so the replayed figures are the ones to keep.",
       "question": "Who ran the draft, and from which saved prompt? If that prompt asks for an aggregated table, the shared skill should replace it with a row-level pull.",
-      "fingerprint": "dfc0630e4c4c0852"
+      "fingerprint": "260fae20b6c62618"
     },
     {
       "exception_id": "credit_without_period:gads-credit",

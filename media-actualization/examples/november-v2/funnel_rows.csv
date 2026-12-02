@@ -545,7 +545,7 @@ Date,Connector,Connector name,Data Source name,Data Source id,Currency,Campaign 
 2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,65.88
 2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,97.68
 2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,56.37
-2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,134.33
+2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,99.56
 2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,70.38
 2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,65.07
 2026-11-29,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,37.80
@@ -562,10 +562,10 @@ Date,Connector,Connector name,Data Source name,Data Source id,Currency,Campaign 
 2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k3,CRV_TTD_Display_Retarget,63.24
 2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k4,CRV_TTD_Native_ThreatReport,47.05
 2026-11-29,the_trade_desk,The Trade Desk,Corvane / The Trade Desk,ttd-crv,USD,ttd-7q2k5,CRV_TTD_Audio_Commute,47.98
-2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,110.36
-2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,125.60
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044201,CRV_META_ABM_CISO_Retarget,88.07
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044202,CRV_META_ABM_SecOps_Prospect,128.61
 2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044203,CRV_META_Webinar_ZeroTrust,91.18
-2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,108.67
+2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044204,CRV_META_LeadGen_ThreatReport,113.12
 2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044205,CRV_META_ABM_ITDirector_Video,93.58
 2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044206,CRV_META_Retarget_Pricing,64.75
 2026-11-30,meta_ads,Meta Ads,Corvane / Meta,meta-crv,USD,23851044299,crv-meta-q4-promo-copy,47.80

@@ -73,12 +73,18 @@ def test_one_cent_change_in_the_data_hides_the_note(v1):
     r["cost_cents"] += 1
     _, n = shown(v1)
     assert "unassigned:23851044299" not in n["exception_notes"]
-    assert "truncated_result:draft" in n["exception_notes"]  # its facts did not move
+    assert "truncated_result:draft" not in n["exception_notes"]  # its totals cover every row
+    assert "double_fee:ttd-data" in n["exception_notes"]  # its facts did not move
     assert n["close_note"] is None
-    r2 = next(r for r in v1["rows"] if r["Campaign ID"] == "23851044201" and r["Date"] == "2026-11-30")
-    r2["cost_cents"] += 1
+
+
+def test_renaming_a_campaign_hides_only_the_notes_that_cite_its_name(v1):
+    for r in v1["rows"]:
+        if r["Campaign ID"] == "23851044299":
+            r["Campaign Name"] = "crv-meta-q4-promo"
     _, n = shown(v1)
-    assert "truncated_result:draft" not in n["exception_notes"]
+    assert "unassigned:23851044299" not in n["exception_notes"]
+    assert "truncated_result:draft" in n["exception_notes"]
 
 
 def test_two_decisions_merged_into_one_state_get_no_close_note(v1, all_decisions):

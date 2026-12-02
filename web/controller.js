@@ -12,6 +12,11 @@
     ready_for_finance_review: 'Ready for finance review',
   };
   const INJECTED_KINDS = new Set(['truncated_result', 'credit_without_period', 'double_fee', 'unassigned', 'source_changed']);
+  const OVERAGE_CHOICES = {
+    bill_with_approval: "Billed in full, with the client's written approval",
+    absorb: 'Absorbed by the agency, not billed',
+    cap: 'Billed at the cap; the excess is not billed this month',
+  };
 
   // ------------------------------------------------------------ helpers
   function canon(v) {
@@ -117,7 +122,7 @@
     };
     const add = (kind, key, title, line, facts, rule, missing, actions, blocking = true, status = 'open') => {
       const ex = { id: `${kind}:${key}`, kind, title, line, blocking, status, facts, rule, missing, actions,
-        resolution: null, injected: INJECTED_KINDS.has(kind) };
+        resolution: null, injected: INJECTED_KINDS.has(kind), detail: null };
       exceptions.push(ex);
       return ex;
     };
@@ -151,6 +156,25 @@
           `The source re-pulled in ${currency}, or a signed conversion rule.`, []);
         continue;
       }
+      // duplicates (two reports of one source, or a row pulled twice): the source is not summed
+      const seen = new Map();
+      let extra = 0;
+      for (const r of srows) {
+        const k = key2(r['Date'], r['Campaign ID']);
+        seen.set(k, (seen.get(k) || 0) + 1);
+        if (seen.get(k) > 1) extra += r.cost_cents;
+      }
+      const dups = sorted(Array.from(seen.entries()).filter(([, n]) => n > 1).map(([k]) => k.split('\u0000')));
+      if (dups.length) {
+        add('double_counted', sid, `${s.label}: the same campaign-day appears more than once`, null,
+          [fact('keys', 'Campaign-days repeated', dups.length, 'count'),
+            fact('first', 'First repeated day', dups[0][0], 'date'),
+            fact('extra', 'Amount that would be counted twice', extra, 'cents')],
+          'One campaign-day is one row. Duplicate campaign-day rows within an input source are blocked: ' +
+            'the source is not summed until it is pulled again.',
+          'Keep one report per source and pull again.', []);
+        continue;
+      }
       summable.add(sid);
     }
     for (const sid of bySource.keys()) {
@@ -162,31 +186,28 @@
     }
     const summableSorted = sorted(Array.from(summable));
 
-    for (const sid of summableSorted) {
-      const seen = new Map();
-      for (const r of rowsOf(sid)) {
-        const k = key2(r['Date'], r['Campaign ID']);
-        seen.set(k, (seen.get(k) || 0) + 1);
-      }
-      const dups = sorted(Array.from(seen.entries()).filter(([, n]) => n > 1).map(([k]) => k.split('\u0000')));
-      if (dups.length) {
-        let extra = 0;
-        const counted = new Map();
-        for (const r of rowsOf(sid)) {
-          const k = key2(r['Date'], r['Campaign ID']);
-          counted.set(k, (counted.get(k) || 0) + 1);
-          if (counted.get(k) > 1) extra += r.cost_cents;
-        }
-        add('double_counted', sid, `${sources.get(sid).label}: the same campaign-day appears more than once`, null,
-          [fact('keys', 'Campaign-days repeated', dups.length, 'count'),
-            fact('first', 'First repeated day', dups[0][0], 'date'),
-            fact('extra', 'Amount counted twice', extra, 'cents')],
-          'One campaign-day is one row. A second report of the same source is not added.',
-          'Keep one report per source and pull again.', []);
+    // a pull whose row count equals a known default limit may be cut, draft or not
+    const rowCap = bundle.row_cap_default === undefined ? 500 : bundle.row_cap_default;
+    let allIn = 0;
+    for (const v of bySource.values()) allIn += v.length;
+    const scopes = [['all', 'All sources', allIn]];
+    for (const [sid, s] of sources) scopes.push([sid, s.label, rowsOf(sid).length]);
+    for (const [key, label, n] of scopes) {
+      if (rowCap && n === rowCap && !(key !== 'all' && sources.size === 1)) {
+        const conf = take(d => d.action === 'confirm_row_count' && d.scope === key && d.rows === n);
+        const ex = add('possibly_truncated', key, 'Possibly truncated: the pull has exactly the default row limit', null,
+          [fact('scope', 'Scope', label, 'text'), fact('rows', 'Rows received', n, 'count'),
+            fact('cap', 'Default row limit', rowCap, 'count')],
+          "A row count equal to a tool's default limit may mean the table was cut. " +
+            'A person confirms the count in the source before the totals are used.',
+          "The period's row count, read in the source itself.",
+          [{ action: 'confirm_row_count', label: 'Confirm the row count in the source', params: { scope: key, rows: n } }]);
+        if (conf) resolve(ex, 'Row count confirmed in the source by a recorded decision.');
       }
     }
 
     const lineIds = new Set(agreement.lines.map(l => l.line));
+    const lineLabel = new Map(agreement.lines.map(l => [l.line, l.label]));
     const baseMap = new Map();
     for (const m of bundle.mapping) {
       if (m['Client'] === bundle.client.id && lineIds.has(m['IO line'])) baseMap.set(key2(m['Data Source id'], m['Campaign ID']), m['IO line']);
@@ -232,7 +253,7 @@
         [{ action: 'map_campaign', label: `Map this campaign ID to the ${sources.get(sid).label} line`,
           params: { source_id: sid, campaign_id: cid, line: sources.get(sid).line } }]);
       if (decided.has(key2(sid, cid))) {
-        resolve(ex, `Mapped to the ${decided.get(key2(sid, cid))} line by a recorded decision. Its rows moved with it.`);
+        resolve(ex, `Mapped to the ${lineLabel.get(decided.get(key2(sid, cid)))} line by a recorded decision. Its rows moved with it.`);
       }
     }
 
@@ -256,29 +277,40 @@
     const draftDiscarded = draft ? Boolean(take(d => d.action === 'use_row_level')) : false;
     if (draft) {
       const media = draft.lines.filter(dl => dl.kind === 'media' && lineById.has(dl.line));
-      const replayMedia = media.reduce((s, dl) => s + (lineById.get(dl.line).amount_cents || 0), 0);
-      const draftMedia = media.reduce((s, dl) => s + dl.amount_cents, 0);
       const cap = draft.row_limit || (bundle.row_cap_default === undefined ? 500 : bundle.row_cap_default);
       if (!draftDiscarded) for (const dl of media) lineById.get(dl.line).draft_cents = dl.amount_cents;
-      if ((draft.rows_returned || 0) === cap && draftMedia !== replayMedia) {
-        const keys = new Set(draft.row_keys || []);
-        const allRows = [];
-        for (const sid of summableSorted) allRows.push(...rowsOf(sid));
-        const missing = allRows.filter(r => !keys.has(`${r['Date']}|${r['Data Source id']}|${r['Campaign ID']}`));
+      // one scope for the whole comparison: every summed row and the draft's row keys, of the same
+      // version, whatever the client mapping says, so a mapping decision cannot move this amount
+      const keys = new Set(draft.row_keys || []);
+      const allRows = [];
+      for (const sid of summableSorted) allRows.push(...rowsOf(sid));
+      const missing = allRows.filter(r => !keys.has(`${r['Date']}|${r['Data Source id']}|${r['Campaign ID']}`));
+      if ((draft.rows_returned || 0) === cap && missing.length) {
+        const full = total(allRows);
+        const gap = total(missing);
+        const unmapped = missing.filter(r => !baseMap.has(key2(r['Data Source id'], r['Campaign ID'])));
+        const byDay = new Map();
+        for (const r of missing) {
+          if (!byDay.has(r['Date'])) byDay.set(r['Date'], [0, 0]);
+          const x = byDay.get(r['Date']); x[0] += 1; x[1] += r.cost_cents;
+        }
         const ex = add('truncated_result', 'draft', 'The draft was summed from a capped result', null,
           [fact('draft_rows', 'Rows the draft summed', draft.rows_returned, 'count'),
             fact('cap', 'Default row limit of the tool it used', cap, 'count'),
             fact('tool', 'Tool', draft.tool || 'unknown', 'text'),
-            fact('replay_rows', 'Rows replayed from row-level data', allRows.length, 'count'),
+            fact('replay_rows', 'Rows in the row-level pull', allRows.length, 'count'),
             fact('missing_rows', 'Rows the draft never saw', missing.length, 'count'),
-            fact('missing_from', 'Missing rows start', minStr(missing.map(r => r['Date'])) || '', 'date'),
-            fact('missing_to', 'Missing rows end', maxStr(missing.map(r => r['Date'])) || '', 'date'),
-            fact('draft_total', 'Draft media total', draftMedia, 'cents'),
-            fact('replay_total', 'Replayed media total', replayMedia, 'cents'),
-            fact('gap', 'Gap', replayMedia - draftMedia, 'cents')],
+            fact('missing_from', 'Missing rows start', minStr(missing.map(r => r['Date'])), 'date'),
+            fact('missing_to', 'Missing rows end', maxStr(missing.map(r => r['Date'])), 'date'),
+            fact('received_total', 'Rows the draft saw, summed', full - gap, 'cents'),
+            fact('full_total', 'All rows, summed', full, 'cents'),
+            fact('gap', 'Rows the draft never saw, summed', gap, 'cents'),
+            fact('missing_unmapped_rows', 'Of these, rows of a campaign not in the mapping table', unmapped.length, 'count'),
+            fact('missing_unmapped', 'Of these, amount of a campaign not in the mapping table', total(unmapped), 'cents')],
           "A row count equal to the tool's default limit means the table may be cut. Totals come from row-level data only.",
           'A person to retire the draft totals. The row-level replay is already complete.',
-          [{ action: 'use_row_level', label: 'Rebuild from row-level data', params: {} }]);
+          [{ action: 'use_row_level', label: 'Retire the draft totals', params: {} }]);
+        ex.detail = { by_day: sorted(Array.from(byDay.keys())).map(d => ({ date: d, rows: byDay.get(d)[0], cents: byDay.get(d)[1] })) };
         if (draftDiscarded) resolve(ex, 'Draft totals retired by a recorded decision. Every media line now comes from the row-level replay.');
         for (const dl of media) lineById.get(dl.line).flags.push(ex.id);
       } else {
@@ -299,10 +331,25 @@
       }
     }
 
+    // invoices attach by billable activity dates, never by issue date
     const attachedInvoices = (bundle.invoice || []).filter(inv =>
       inPeriod(inv['Billable Activity Start Date']) && inPeriod(inv['Billable Activity End Date']));
     const gadsLine = lineById.get('gads');
+    const gadsKnown = gadsLine !== undefined && gadsLine.amount_cents !== null;
+    const gadsCampaigns = new Set();
+    for (const [k, ln] of mapping) if (ln === 'gads') gadsCampaigns.add(k.split('\u0000')[1]);
     const memo = [];
+    // this version reconciles one Google Ads invoice line per month; more is refused, never picked silently
+    const inv = attachedInvoices.length === 1 ? attachedInvoices[0] : null;
+    if (attachedInvoices.length > 1) {
+      add('invoice_scope', 'gads', 'More than one Google Ads invoice line for the month', 'gads',
+        [fact('invoices', 'Invoice lines for the period', attachedInvoices.length, 'count'),
+          fact('invoice_ids', 'Invoice IDs', uniqSorted(attachedInvoices.map(i => i['Invoice ID'])).join(', '), 'text'),
+          fact('invoiced', 'Total of those lines', attachedInvoices.reduce((s, i) => s + i.total_cents, 0), 'cents')],
+        'This version reconciles one Google Ads invoice line per month. Several lines (account budgets or ' +
+          'invoices) are refused, not summed or picked silently.',
+        'The extra invoice lines reconciled by hand, or a controller that handles them.', []);
+    }
     const creditLinesDraft = (draft ? draft.lines : []).filter(dl => dl.kind === 'credit');
     for (const dl of creditLinesDraft) {
       const docDec = take(d => d.action === 'attach_document' && d.document === 'gads-bill-details');
@@ -310,23 +357,26 @@
       const docLines = (doc && doc.lines) || [];
       const docSum = docLines.reduce((s, x) => s + x.amount_cents, 0);
       const months = uniqSorted(docLines.map(x => x['Original month of service']));
-      const inv = attachedInvoices.length ? attachedInvoices[0] : null;
       const facts = [fact('draft_credit', 'Credit netted in the draft', dl.amount_cents, 'cents')];
-      if (inv && gadsLine && gadsLine.amount_cents !== null) {
+      if (inv && gadsKnown) {
         facts.push(fact('invoice_id', 'Invoice', inv['Invoice ID'], 'text'),
           fact('issued', 'Issued', inv['Invoice Issue Date'], 'date'),
           fact('activity', 'Billable activity', `${inv['Billable Activity Start Date']}/${inv['Billable Activity End Date']}`, 'text'),
           fact('invoice_total', 'Invoice total', inv.total_cents, 'cents'),
           fact('delivered', 'Delivered in the period, from rows', gadsLine.amount_cents, 'cents'),
-          fact('gap', 'Invoice minus delivery', inv.total_cents - gadsLine.amount_cents, 'cents'));
+          fact('gap', 'Invoice minus delivery', inv.total_cents - inv.regulatory_cents - gadsLine.amount_cents, 'cents'));
       }
       facts.push(fact('service_month', 'Original month of service', docDec && docLines.length ? months.join(', ') : 'missing', 'text'));
       const ex = add('credit_without_period', dl.line, 'A credit was netted without its month of service', dl.line, facts,
         "Clause 3.4: a credit belongs to its month of service and is never offset against another month's delivery.",
         'The bill details line for this credit, with its original month of service.',
         [{ action: 'attach_document', label: 'Attach the bill details', params: { document: 'gads-bill-details' } }]);
+      const docInvoices = uniqSorted(docLines.map(x => x['Invoice ID']));
+      const docCampaigns = uniqSorted(docLines.map(x => x['Campaign ID']));
+      const sameInvoice = Boolean(inv) && docInvoices.length === 1 && docInvoices[0] === inv['Invoice ID'];
+      const sameScope = docCampaigns.length > 0 && docCampaigns.every(c => gadsCampaigns.has(c));
       let moved = false;
-      if (docDec && docLines.length && docSum === dl.amount_cents) {
+      if (docDec && docLines.length && docSum === dl.amount_cents && sameInvoice && sameScope) {
         const month = months.length === 1 ? months[0] : null;
         if (month && period.start.slice(0, 7) !== month) {
           resolve(ex, `Bill details show the credit is for ${month}. Removed from this month and listed for ${month}.`);
@@ -338,6 +388,11 @@
         } else {
           ex.facts.push(fact('doc_months', 'Months in the bill details', months.join(', '), 'text'));
         }
+      } else if (docDec && docLines.length && docSum === dl.amount_cents) {
+        ex.facts.push(fact('doc_invoice', 'Invoice on the bill details', docInvoices.join(', '), 'text'));
+        ex.facts.push(fact('doc_campaign', 'Campaign on the bill details', docCampaigns.join(', '), 'text'));
+        ex.missing = 'Bill details from the invoice attached to this month' + (inv ? ` (${inv['Invoice ID']})` : '') +
+          ", for a campaign on this client's Google Ads line.";
       } else if (docDec) {
         ex.facts.push(fact('doc_sum', 'Bill details total', docSum, 'cents'));
         ex.missing = 'Bill details that match the netted credit to the cent.';
@@ -348,15 +403,18 @@
         provenance: { kind: 'draft_line', line: dl.line }, flags: [ex.id] });
     }
 
-    if (gadsLine && gadsLine.amount_cents !== null && attachedInvoices.length && !creditLinesDraft.length) {
-      const inv = attachedInvoices[0];
-      const gap = inv.total_cents - inv.regulatory_cents - gadsLine.amount_cents;
+    // the invoice residual, always: invoice minus regulatory costs, delivery and the credits on file
+    if (gadsKnown && inv) {
+      const credits = creditLinesDraft.reduce((s, dl) => s + dl.amount_cents, 0);
+      const gap = inv.total_cents - inv.regulatory_cents - gadsLine.amount_cents - credits;
       if (gap !== 0) {
         add('invoice_gap', 'gads', 'Invoice and delivery differ, with nothing to explain it', 'gads',
           [fact('invoice_total', 'Invoice total', inv.total_cents, 'cents'),
             fact('delivered', 'Delivered in the period, from rows', gadsLine.amount_cents, 'cents'),
+            fact('credits', 'Credits listed against this invoice', credits, 'cents'),
             fact('gap', 'Gap', gap, 'cents')],
-          'An invoice gap stays open until a document explains it.', 'The bill details for the gap.', []);
+          'An invoice gap stays open until a document explains it, credit or not.',
+          'The bill details for the gap.', []);
       }
     }
 
@@ -391,15 +449,32 @@
     for (const al of agreement.lines) {
       const ln = lineById.get(al.line);
       if (ln.delivered_cents !== null && ln.delivered_cents > al.cap_cents) {
-        const dec = take(d => d.action === 'decide_overage' && d.line === al.line);
+        const over = ln.delivered_cents - al.cap_cents;
+        const defined = d => d.action === 'decide_overage' && d.line === al.line &&
+          Object.prototype.hasOwnProperty.call(OVERAGE_CHOICES, d.choice) && d.amount_cents === over &&
+          (d.choice !== 'bill_with_approval' || String(d.approval_ref || '').trim() !== '');
+        const dec = take(defined);
         const ex = add('io_overage', al.line, `${al.label}: delivery above the IO cap`, al.line,
           [fact('cap', 'IO cap', al.cap_cents, 'cents'), fact('delivered', 'Delivered', ln.delivered_cents, 'cents'),
-            fact('over', 'Above the cap', ln.delivered_cents - al.cap_cents, 'cents')],
-          "Clause 2.1: spend above a cap is billed only with the client's written approval. The code neither bills nor trims it.",
-          'A decision by the account lead.',
-          [{ action: 'decide_overage', label: 'Record a decision', params: { line: al.line } }],
+            fact('over', 'Above the cap', over, 'cents')],
+          "Clause 2.1: spend above a cap is billed only with the client's written approval. Until an outcome " +
+            'is recorded with its amount, the code neither bills nor trims it, and the sheet stays blocked.',
+          'An outcome recorded by the account lead, with the amount: billed with a written approval ' +
+            'reference, absorbed by the agency, or billed at the cap. Asking for approval is not an outcome.',
+          Object.keys(OVERAGE_CHOICES).map(c => ({ action: 'decide_overage', label: OVERAGE_CHOICES[c],
+            params: Object.assign({ line: al.line, choice: c, amount_cents: over }, c === 'bill_with_approval' ? { approval_ref: '' } : {}) })),
           true, 'decision_required');
-        if (dec) resolve(ex, `Decision recorded: ${dec.choice || 'unspecified'}.`);
+        if (dec) {
+          const c = dec.choice;
+          if (c === 'bill_with_approval') {
+            resolve(ex, `${OVERAGE_CHOICES[c]} (${String(dec.approval_ref).trim()}).`);
+          } else {
+            ln.amount_cents = al.cap_cents;
+            resolve(ex, `${OVERAGE_CHOICES[c]}. The line is billed at its cap.`);
+            memo.push({ id: ex.id, label: `${al.label}, above the IO cap: ${OVERAGE_CHOICES[c][0].toLowerCase() + OVERAGE_CHOICES[c].slice(1)}`,
+              amount_cents: over, service_month: null, provenance: { kind: 'decision', exception: ex.id, choice: c } });
+          }
+        }
         ln.flags.push(ex.id);
       }
     }
@@ -423,6 +498,7 @@
             'A figure reviewed on one version of the data is not valid for another.',
             'A person compares the re-pulled rows and accepts them.',
             [{ action: 'recheck_source', label: 'Recheck and accept the re-pulled rows', params: { source_id: sid, rows_hash: currentHashes[sid] } }]);
+          ex.detail = { rows: changedDetail(review, sid, rowsOf(sid)) };
           if (rec) resolve(ex, 'Re-pulled rows compared and accepted by a recorded decision.');
           const ln = lineById.get(s.line);
           if (ln) ln.flags.push(ex.id);
@@ -501,6 +577,20 @@
     for (const k of keys) if (before.get(k) !== now.get(k)) n++;
     return n;
   }
+  function changedDetail(review, sid, rows) {
+    const before = new Map(((review.rows || {})[sid] || []).map(r => [key2(r[0], r[1]), r[2]]));
+    const now = new Map(rows.map(r => [key2(r['Date'], r['Campaign ID']), r.cost_cents]));
+    const names = new Map(rows.map(r => [key2(r['Date'], r['Campaign ID']), r['Campaign Name']]));
+    const keys = sorted(Array.from(new Set([...before.keys(), ...now.keys()])).map(k => k.split('\u0000')));
+    const out = [];
+    for (const [d, c] of keys) {
+      const k = key2(d, c);
+      const b = before.has(k) ? before.get(k) : null;
+      const a = now.has(k) ? now.get(k) : null;
+      if (b !== a) out.push({ date: d, campaign_id: c, campaign_name: names.get(k) || '', before_cents: b, after_cents: a, diff_cents: (a || 0) - (b || 0) });
+    }
+    return out;
+  }
   function changeAmount(review, sid, rows) {
     const before = ((review.rows || {})[sid] || []).reduce((s, r) => s + r[2], 0);
     return total(rows) - before;
@@ -516,9 +606,13 @@
   const PLATFORM_NAMES = ['meta', 'facebook', 'instagram', 'google', 'youtube', 'trade desk', 'ttd', 'bombora', 'funnel',
     'linkedin', 'tiktok', 'reddit', 'microsoft', 'bing', 'dv360'];
 
+  // Common words a client's name may carry; banning them would hide every note.
+  const COMMON_WORDS = new Set(['the', 'and', 'for', 'with', 'media', 'data', 'group', 'agency', 'company', 'inc', 'llc', 'ltd',
+    'corp', 'corporation', 'partners', 'digital', 'marketing', 'global', 'international', 'holdings',
+    'solutions', 'services', 'studio', 'studios', 'fictional']);
   function forbiddenTerms(bundle) {
     const terms = new Set([...NUMBER_WORDS, ...MONTHS, ...PLATFORM_NAMES]);
-    for (const w of bundle.client.name.match(/[A-Za-z]{3,}/g) || []) if (w.toLowerCase() !== 'fictional') terms.add(w.toLowerCase());
+    for (const w of bundle.client.name.match(/[A-Za-z]{3,}/g) || []) if (!COMMON_WORDS.has(w.toLowerCase())) terms.add(w.toLowerCase());
     for (const r of bundle.rows) { terms.add(r['Campaign Name'].toLowerCase()); terms.add(r['Campaign ID'].toLowerCase()); }
     for (const s of bundle.sources) terms.add(s.label.toLowerCase());
     return sorted(Array.from(terms));

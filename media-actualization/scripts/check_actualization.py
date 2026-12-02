@@ -30,6 +30,11 @@ STATUS_LABELS = {
     "ready_for_finance_review": "Ready for finance review",
 }
 INJECTED_KINDS = {"truncated_result", "credit_without_period", "double_fee", "unassigned", "source_changed"}
+OVERAGE_CHOICES = {
+    "bill_with_approval": "Billed in full, with the client's written approval",
+    "absorb": "Absorbed by the agency, not billed",
+    "cap": "Billed at the cap; the excess is not billed this month",
+}
 
 
 class InputError(Exception):
@@ -92,6 +97,15 @@ def _read_csv(path: Path) -> list[dict]:
         raise InputError(f"missing file: {path}")
 
 
+def _read_draft(path: Path):
+    if not path.exists():
+        return None
+    draft = _read_json(path)
+    if not isinstance(draft.get("row_keys"), list):
+        raise InputError(f"{path}: row_keys missing (Date|Data Source id|Campaign ID of each row the draft summed)")
+    return draft
+
+
 def load_bundle(folder: str | Path) -> dict:
     folder = Path(folder)
     if not folder.is_dir():
@@ -137,7 +151,7 @@ def load_bundle(folder: str | Path) -> dict:
         "mapping": _read_csv(folder / "mapping.csv"),
         "rows": rows,
         "invoice": invoice,
-        "draft": _read_json(folder / "draft_run.json") if (folder / "draft_run.json").exists() else None,
+        "draft": _read_draft(folder / "draft_run.json"),
         "review": _read_json(review_path) if review_path.exists() else None,
         "decisions": _read_json(decisions_path) if decisions_path.exists() else [],
         "notes": _read_json(notes_path) if notes_path.exists() else None,
@@ -167,7 +181,7 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
     def add(kind, key, title, line, facts, rule, missing, actions, blocking=True, status="open"):
         ex = {"id": f"{kind}:{key}", "kind": kind, "title": title, "line": line, "blocking": blocking,
               "status": status, "facts": facts, "rule": rule, "missing": missing, "actions": actions,
-              "resolution": None, "injected": kind in INJECTED_KINDS}
+              "resolution": None, "injected": kind in INJECTED_KINDS, "detail": None}
         exceptions.append(ex)
         return ex
 
@@ -201,6 +215,24 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
                 "Clause 5.1: amounts are in USD and the agreement provides no conversion, so they are not added.",
                 f"The source re-pulled in {currency}, or a signed conversion rule.", [])
             continue
+        # duplicates (two reports of one source, or a row pulled twice): the source is not summed
+        seen: dict[tuple, int] = {}
+        extra = 0
+        for r in srows:
+            k = (r["Date"], r["Campaign ID"])
+            seen[k] = seen.get(k, 0) + 1
+            if seen[k] > 1:
+                extra += r["cost_cents"]
+        dups = sorted(k for k, n in seen.items() if n > 1)
+        if dups:
+            add("double_counted", sid, f"{s['label']}: the same campaign-day appears more than once", None,
+                [fact("keys", "Campaign-days repeated", len(dups), "count"),
+                 fact("first", "First repeated day", dups[0][0], "date"),
+                 fact("extra", "Amount that would be counted twice", extra, "cents")],
+                "One campaign-day is one row. Duplicate campaign-day rows within an input source are blocked: "
+                "the source is not summed until it is pulled again.",
+                "Keep one report per source and pull again.", [])
+            continue
         summable.add(sid)
     for sid in by_source:
         if sid not in sources:
@@ -208,30 +240,27 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
                 [fact("source", "Data Source id", sid, "text"), fact("rows", "Rows", len(by_source[sid]), "count")],
                 "Only declared sources are summed.", "Declare the source or remove its rows.", [])
 
-    # duplicates (two reports of one source, or a row pulled twice)
-    for sid in sorted(summable):
-        seen: dict[tuple, int] = {}
-        for r in by_source[sid]:
-            k = (r["Date"], r["Campaign ID"])
-            seen[k] = seen.get(k, 0) + 1
-        dups = sorted(k for k, n in seen.items() if n > 1)
-        if dups:
-            extra = 0
-            counted: dict[tuple, int] = {}
-            for r in by_source[sid]:
-                k = (r["Date"], r["Campaign ID"])
-                counted[k] = counted.get(k, 0) + 1
-                if counted[k] > 1:
-                    extra += r["cost_cents"]
-            add("double_counted", sid, f"{sources[sid]['label']}: the same campaign-day appears more than once", None,
-                [fact("keys", "Campaign-days repeated", len(dups), "count"),
-                 fact("first", "First repeated day", dups[0][0], "date"),
-                 fact("extra", "Amount counted twice", extra, "cents")],
-                "One campaign-day is one row. A second report of the same source is not added.",
-                "Keep one report per source and pull again.", [])
+    # a pull whose row count equals a known default limit may be cut, draft or not
+    row_cap = bundle.get("row_cap_default", 500)
+    scopes = [("all", "All sources", sum(len(v) for v in by_source.values()))]
+    scopes += [(sid, s["label"], len(by_source.get(sid, []))) for sid, s in sources.items()]
+    for key, label, n in scopes:
+        if row_cap and n == row_cap and not (key != "all" and len(sources) == 1):
+            conf = take(lambda d: d.get("action") == "confirm_row_count" and d.get("scope") == key and d.get("rows") == n)
+            ex = add("possibly_truncated", key, "Possibly truncated: the pull has exactly the default row limit", None,
+                     [fact("scope", "Scope", label, "text"), fact("rows", "Rows received", n, "count"),
+                      fact("cap", "Default row limit", row_cap, "count")],
+                     "A row count equal to a tool's default limit may mean the table was cut. "
+                     "A person confirms the count in the source before the totals are used.",
+                     "The period's row count, read in the source itself.",
+                     [{"action": "confirm_row_count", "label": "Confirm the row count in the source",
+                       "params": {"scope": key, "rows": n}}])
+            if conf:
+                resolve(ex, "Row count confirmed in the source by a recorded decision.")
 
     # mapping by stable identifiers, extended by recorded decisions
     line_ids = {l["line"] for l in agreement["lines"]}
+    line_label = {l["line"]: l["label"] for l in agreement["lines"]}
     base_map = {(m["Data Source id"], m["Campaign ID"]): m["IO line"] for m in bundle["mapping"]
                 if m.get("Client") == bundle["client"]["id"] and m.get("IO line") in line_ids}
     mapping = dict(base_map)
@@ -269,7 +298,7 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
                  [{"action": "map_campaign", "label": f"Map this campaign ID to the {sources[sid]['label']} line",
                    "params": {"source_id": sid, "campaign_id": cid, "line": sources[sid]["line"]}}])
         if (sid, cid) in decided:
-            resolve(ex, f"Mapped to the {decided[(sid, cid)]} line by a recorded decision. Its rows moved with it.")
+            resolve(ex, f"Mapped to the {line_label[decided[(sid, cid)]]} line by a recorded decision. Its rows moved with it.")
 
     # sheet lines
     lines: list[dict] = []
@@ -293,30 +322,41 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
     draft_discarded = bool(take(lambda d: d.get("action") == "use_row_level")) if draft else False
     if draft:
         media = [dl for dl in draft["lines"] if dl.get("kind") == "media" and dl["line"] in line_by_id]
-        replay_media = sum(line_by_id[dl["line"]]["amount_cents"] or 0 for dl in media)
-        draft_media = sum(dl["amount_cents"] for dl in media)
         cap = draft.get("row_limit") or bundle.get("row_cap_default", 500)
         if not draft_discarded:
             for dl in media:
                 line_by_id[dl["line"]]["draft_cents"] = dl["amount_cents"]
-        if draft.get("rows_returned", 0) == cap and draft_media != replay_media:
-            keys = set(draft.get("row_keys") or [])
-            all_rows = [r for sid in sorted(summable) for r in by_source[sid]]
-            missing = [r for r in all_rows if f'{r["Date"]}|{r["Data Source id"]}|{r["Campaign ID"]}' not in keys]
+        # one scope for the whole comparison: every summed row and the draft's row keys, of the same
+        # version, whatever the client mapping says, so a mapping decision cannot move this amount
+        keys = set(draft.get("row_keys") or [])
+        all_rows = [r for sid in sorted(summable) for r in by_source[sid]]
+        missing = [r for r in all_rows if f'{r["Date"]}|{r["Data Source id"]}|{r["Campaign ID"]}' not in keys]
+        if draft.get("rows_returned", 0) == cap and missing:
+            full = total(all_rows)
+            gap = total(missing)
+            unmapped = [r for r in missing if (r["Data Source id"], r["Campaign ID"]) not in base_map]
+            by_day: dict[str, list[int]] = {}
+            for r in missing:
+                by_day.setdefault(r["Date"], [0, 0])
+                by_day[r["Date"]][0] += 1
+                by_day[r["Date"]][1] += r["cost_cents"]
             ex = add("truncated_result", "draft", "The draft was summed from a capped result", None,
                      [fact("draft_rows", "Rows the draft summed", draft["rows_returned"], "count"),
                       fact("cap", "Default row limit of the tool it used", cap, "count"),
                       fact("tool", "Tool", draft.get("tool", "unknown"), "text"),
-                      fact("replay_rows", "Rows replayed from row-level data", len(all_rows), "count"),
+                      fact("replay_rows", "Rows in the row-level pull", len(all_rows), "count"),
                       fact("missing_rows", "Rows the draft never saw", len(missing), "count"),
-                      fact("missing_from", "Missing rows start", min((r["Date"] for r in missing), default=""), "date"),
-                      fact("missing_to", "Missing rows end", max((r["Date"] for r in missing), default=""), "date"),
-                      fact("draft_total", "Draft media total", draft_media, "cents"),
-                      fact("replay_total", "Replayed media total", replay_media, "cents"),
-                      fact("gap", "Gap", replay_media - draft_media, "cents")],
+                      fact("missing_from", "Missing rows start", min(r["Date"] for r in missing), "date"),
+                      fact("missing_to", "Missing rows end", max(r["Date"] for r in missing), "date"),
+                      fact("received_total", "Rows the draft saw, summed", full - gap, "cents"),
+                      fact("full_total", "All rows, summed", full, "cents"),
+                      fact("gap", "Rows the draft never saw, summed", gap, "cents"),
+                      fact("missing_unmapped_rows", "Of these, rows of a campaign not in the mapping table", len(unmapped), "count"),
+                      fact("missing_unmapped", "Of these, amount of a campaign not in the mapping table", total(unmapped), "cents")],
                      "A row count equal to the tool's default limit means the table may be cut. Totals come from row-level data only.",
                      "A person to retire the draft totals. The row-level replay is already complete.",
-                     [{"action": "use_row_level", "label": "Rebuild from row-level data", "params": {}}])
+                     [{"action": "use_row_level", "label": "Retire the draft totals", "params": {}}])
+            ex["detail"] = {"by_day": [{"date": d, "rows": v[0], "cents": v[1]} for d, v in sorted(by_day.items())]}
             if draft_discarded:
                 resolve(ex, "Draft totals retired by a recorded decision. Every media line now comes from the row-level replay.")
             for dl in media:
@@ -340,24 +380,34 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
     attached_invoices = [inv for inv in bundle.get("invoice", [])
                          if in_period(inv["Billable Activity Start Date"]) and in_period(inv["Billable Activity End Date"])]
     gads_line = line_by_id.get("gads")
+    gads_known = gads_line is not None and gads_line["amount_cents"] is not None
+    gads_campaigns = {cid for (sid, cid), ln in mapping.items() if ln == "gads"}
     memo: list[dict] = []
+    # this version reconciles one Google Ads invoice line per month; more is refused, never picked silently
+    inv = attached_invoices[0] if len(attached_invoices) == 1 else None
+    if len(attached_invoices) > 1:
+        add("invoice_scope", "gads", "More than one Google Ads invoice line for the month", "gads",
+            [fact("invoices", "Invoice lines for the period", len(attached_invoices), "count"),
+             fact("invoice_ids", "Invoice IDs", ", ".join(sorted({i["Invoice ID"] for i in attached_invoices})), "text"),
+             fact("invoiced", "Total of those lines", sum(i["total_cents"] for i in attached_invoices), "cents")],
+            "This version reconciles one Google Ads invoice line per month. Several lines (account budgets or "
+            "invoices) are refused, not summed or picked silently.",
+            "The extra invoice lines reconciled by hand, or a controller that handles them.", [])
     credit_lines_draft = [dl for dl in (draft["lines"] if draft else []) if dl.get("kind") == "credit"]
-    explained = 0
     for dl in credit_lines_draft:
         doc_dec = take(lambda d: d.get("action") == "attach_document" and d.get("document") == "gads-bill-details")
         doc = bundle["documents"].get("gads-bill-details") if doc_dec else None
         doc_lines = (doc or {}).get("lines", [])
         doc_sum = sum(x["amount_cents"] for x in doc_lines)
         months = sorted({x["Original month of service"] for x in doc_lines})
-        inv = attached_invoices[0] if attached_invoices else None
         facts = [fact("draft_credit", "Credit netted in the draft", dl["amount_cents"], "cents")]
-        if inv and gads_line and gads_line["amount_cents"] is not None:
+        if inv and gads_known:
             facts += [fact("invoice_id", "Invoice", inv["Invoice ID"], "text"),
                       fact("issued", "Issued", inv["Invoice Issue Date"], "date"),
                       fact("activity", "Billable activity", f'{inv["Billable Activity Start Date"]}/{inv["Billable Activity End Date"]}', "text"),
                       fact("invoice_total", "Invoice total", inv["total_cents"], "cents"),
                       fact("delivered", "Delivered in the period, from rows", gads_line["amount_cents"], "cents"),
-                      fact("gap", "Invoice minus delivery", inv["total_cents"] - gads_line["amount_cents"], "cents")]
+                      fact("gap", "Invoice minus delivery", inv["total_cents"] - inv["regulatory_cents"] - gads_line["amount_cents"], "cents")]
         facts.append(fact("service_month", "Original month of service",
                           ", ".join(months) if doc_dec and doc_lines else "missing", "text"))
         ex = add("credit_without_period", dl["line"], "A credit was netted without its month of service", dl["line"],
@@ -365,20 +415,27 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
                  "Clause 3.4: a credit belongs to its month of service and is never offset against another month's delivery.",
                  "The bill details line for this credit, with its original month of service.",
                  [{"action": "attach_document", "label": "Attach the bill details", "params": {"document": "gads-bill-details"}}])
-        if doc_dec and doc_lines and doc_sum == dl["amount_cents"]:
+        doc_invoices = sorted({x["Invoice ID"] for x in doc_lines})
+        doc_campaigns = sorted({x["Campaign ID"] for x in doc_lines})
+        same_invoice = bool(inv) and doc_invoices == [inv["Invoice ID"]]
+        same_scope = bool(doc_campaigns) and all(c in gads_campaigns for c in doc_campaigns)
+        if doc_dec and doc_lines and doc_sum == dl["amount_cents"] and same_invoice and same_scope:
             month = months[0] if len(months) == 1 else None
             if month and not (period["start"][:7] == month):
                 resolve(ex, f"Bill details show the credit is for {month}. Removed from this month and listed for {month}.")
                 memo.append({"id": dl["line"], "label": f"Credit for {month} service, passed back separately",
                              "amount_cents": dl["amount_cents"], "service_month": month,
                              "provenance": {"kind": "document", "document": "gads-bill-details", "invoice": doc_lines[0]["Invoice ID"]}})
-                explained += dl["amount_cents"]
                 continue
             if month:
                 resolve(ex, "Bill details show the credit is for this month. It stays on this month's sheet.")
-                explained += dl["amount_cents"]
             else:
                 ex["facts"].append(fact("doc_months", "Months in the bill details", ", ".join(months), "text"))
+        elif doc_dec and doc_lines and doc_sum == dl["amount_cents"]:
+            ex["facts"].append(fact("doc_invoice", "Invoice on the bill details", ", ".join(doc_invoices), "text"))
+            ex["facts"].append(fact("doc_campaign", "Campaign on the bill details", ", ".join(doc_campaigns), "text"))
+            ex["missing"] = ("Bill details from the invoice attached to this month"
+                             f"{' (' + inv['Invoice ID'] + ')' if inv else ''}, for a campaign on this client's Google Ads line.")
         elif doc_dec:
             ex["facts"].append(fact("doc_sum", "Bill details total", doc_sum, "cents"))
             ex["missing"] = "Bill details that match the netted credit to the cent."
@@ -387,16 +444,18 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
                       "amount_cents": dl["amount_cents"], "draft_cents": None,
                       "provenance": {"kind": "draft_line", "line": dl["line"]}, "flags": [ex["id"]]})
 
-    # an invoice gap no credit line explains
-    if gads_line and gads_line["amount_cents"] is not None and attached_invoices and not credit_lines_draft:
-        inv = attached_invoices[0]
-        gap = inv["total_cents"] - inv["regulatory_cents"] - gads_line["amount_cents"]
+    # the invoice residual, always: invoice minus regulatory costs, delivery and the credits on file
+    if gads_known and inv:
+        credits = sum(dl["amount_cents"] for dl in credit_lines_draft)
+        gap = inv["total_cents"] - inv["regulatory_cents"] - gads_line["amount_cents"] - credits
         if gap != 0:
             add("invoice_gap", "gads", "Invoice and delivery differ, with nothing to explain it", "gads",
                 [fact("invoice_total", "Invoice total", inv["total_cents"], "cents"),
                  fact("delivered", "Delivered in the period, from rows", gads_line["amount_cents"], "cents"),
+                 fact("credits", "Credits listed against this invoice", credits, "cents"),
                  fact("gap", "Gap", gap, "cents")],
-                "An invoice gap stays open until a document explains it.", "The bill details for the gap.", [])
+                "An invoice gap stays open until a document explains it, credit or not.",
+                "The bill details for the gap.", [])
 
     # fees already inside a cost metric
     for dl in (draft["lines"] if draft else []):
@@ -430,16 +489,35 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
     for al in agreement["lines"]:
         ln = line_by_id[al["line"]]
         if ln["delivered_cents"] is not None and ln["delivered_cents"] > al["cap_cents"]:
-            dec = take(lambda d: d.get("action") == "decide_overage" and d.get("line") == al["line"])
+            over = ln["delivered_cents"] - al["cap_cents"]
+
+            def defined(d, line=al["line"], over=over):
+                return (d.get("action") == "decide_overage" and d.get("line") == line
+                        and d.get("choice") in OVERAGE_CHOICES and d.get("amount_cents") == over
+                        and (d.get("choice") != "bill_with_approval" or bool(str(d.get("approval_ref") or "").strip())))
+            dec = take(defined)
             ex = add("io_overage", al["line"], f"{al['label']}: delivery above the IO cap", al["line"],
                      [fact("cap", "IO cap", al["cap_cents"], "cents"), fact("delivered", "Delivered", ln["delivered_cents"], "cents"),
-                      fact("over", "Above the cap", ln["delivered_cents"] - al["cap_cents"], "cents")],
-                     "Clause 2.1: spend above a cap is billed only with the client's written approval. The code neither bills nor trims it.",
-                     "A decision by the account lead.",
-                     [{"action": "decide_overage", "label": "Record a decision", "params": {"line": al["line"]}}],
+                      fact("over", "Above the cap", over, "cents")],
+                     "Clause 2.1: spend above a cap is billed only with the client's written approval. Until an outcome "
+                     "is recorded with its amount, the code neither bills nor trims it, and the sheet stays blocked.",
+                     "An outcome recorded by the account lead, with the amount: billed with a written approval "
+                     "reference, absorbed by the agency, or billed at the cap. Asking for approval is not an outcome.",
+                     [{"action": "decide_overage", "label": OVERAGE_CHOICES[c],
+                       "params": dict({"line": al["line"], "choice": c, "amount_cents": over},
+                                      **({"approval_ref": ""} if c == "bill_with_approval" else {}))}
+                      for c in OVERAGE_CHOICES],
                      status="decision_required")
             if dec:
-                resolve(ex, f"Decision recorded: {dec.get('choice', 'unspecified')}.")
+                c = dec["choice"]
+                if c == "bill_with_approval":
+                    resolve(ex, f"{OVERAGE_CHOICES[c]} ({str(dec['approval_ref']).strip()}).")
+                else:
+                    ln["amount_cents"] = al["cap_cents"]
+                    resolve(ex, f"{OVERAGE_CHOICES[c]}. The line is billed at its cap.")
+                    memo.append({"id": ex["id"], "label": f"{al['label']}, above the IO cap: {OVERAGE_CHOICES[c][0].lower() + OVERAGE_CHOICES[c][1:]}",
+                                 "amount_cents": over, "service_month": None,
+                                 "provenance": {"kind": "decision", "exception": ex["id"], "choice": c}})
             ln["flags"].append(ex["id"])
 
     # source changed after review
@@ -460,6 +538,7 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
                          "A person compares the re-pulled rows and accepts them.",
                          [{"action": "recheck_source", "label": "Recheck and accept the re-pulled rows",
                            "params": {"source_id": sid, "rows_hash": current_hashes[sid]}}])
+                ex["detail"] = {"rows": _changed_detail(review, sid, by_source.get(sid, []))}
                 if rec:
                     resolve(ex, "Re-pulled rows compared and accepted by a recorded decision.")
                 ln = line_by_id.get(sources[sid]["line"])
@@ -544,6 +623,19 @@ def _changed_rows(review: dict, sid: str, rows: list[dict]) -> int:
     return sum(1 for k in set(before) | set(now) if before.get(k) != now.get(k))
 
 
+def _changed_detail(review: dict, sid: str, rows: list[dict]) -> list[dict]:
+    before = {(r[0], r[1]): r[2] for r in review.get("rows", {}).get(sid, [])}
+    now = {(r["Date"], r["Campaign ID"]): r["cost_cents"] for r in rows}
+    names = {(r["Date"], r["Campaign ID"]): r["Campaign Name"] for r in rows}
+    out = []
+    for k in sorted(set(before) | set(now)):
+        b, a = before.get(k), now.get(k)
+        if b != a:
+            out.append({"date": k[0], "campaign_id": k[1], "campaign_name": names.get(k, ""),
+                        "before_cents": b, "after_cents": a, "diff_cents": (a or 0) - (b or 0)})
+    return out
+
+
 def _change_amount(review: dict, sid: str, rows: list[dict]) -> int:
     before = sum(r[2] for r in review.get("rows", {}).get(sid, []))
     return sum(r["cost_cents"] for r in rows) - before
@@ -561,9 +653,15 @@ PLATFORM_NAMES = ["meta", "facebook", "instagram", "google", "youtube", "trade d
                   "linkedin", "tiktok", "reddit", "microsoft", "bing", "dv360"]
 
 
+# Common words a client's name may carry; banning them would hide every note.
+COMMON_WORDS = {"the", "and", "for", "with", "media", "data", "group", "agency", "company", "inc", "llc", "ltd",
+                "corp", "corporation", "partners", "digital", "marketing", "global", "international", "holdings",
+                "solutions", "services", "studio", "studios", "fictional"}
+
+
 def forbidden_terms(bundle: dict) -> list[str]:
     terms = set(NUMBER_WORDS + MONTHS + PLATFORM_NAMES)
-    terms.update(w.lower() for w in re.findall(r"[A-Za-z]{3,}", bundle["client"]["name"]) if w.lower() != "fictional")
+    terms.update(w.lower() for w in re.findall(r"[A-Za-z]{3,}", bundle["client"]["name"]) if w.lower() not in COMMON_WORDS)
     for r in bundle["rows"]:
         terms.add(r["Campaign Name"].lower())
         terms.add(r["Campaign ID"].lower())
@@ -644,6 +742,12 @@ def render_text(result: dict, notes: dict | None) -> str:
         for fa in e["facts"]:
             v = fmt(fa["value"]) if fa["unit"] == "cents" else fa["value"]
             out.append(f"    {fa['label']}: {v}")
+        d = e.get("detail") or {}
+        for x in d.get("by_day", []):
+            out.append(f"    never seen, {x['date']}: {x['rows']} rows, {fmt(x['cents'])}")
+        for x in d.get("rows", []):
+            out.append(f"    changed, {x['date']} {x['campaign_name']}: {fmt(x['before_cents'])} -> {fmt(x['after_cents'])}"
+                       f" ({fmt(x['diff_cents'])})")
         out.append(f"    rule: {e['rule']}")
         if e["status"] != "resolved":
             out.append(f"    missing: {e['missing']}")

@@ -71,7 +71,9 @@ UNASSIGNED = ("23851044299", "crv-meta-q4-promo-copy", 4300, 18)  # id, name, ba
 
 GOOGLE_CREDIT_CENTS = -41237  # invalid activity, October service (injected)
 BOMBORA_DRAFT_LINE_CENTS = 118000  # separate data line in the draft (injected)
-V2_LATE_CHANGES = {("2026-11-29", "23851044204"): 3841, ("2026-11-30", "23851044201"): 2477}
+# late revisions after month end, in basis points of the row: a few percent, not a new campaign
+V2_LATE_CHANGES = {("2026-11-29", "23851044204"): 380, ("2026-11-30", "23851044201"): 290,
+                   ("2026-11-30", "23851044204"): 410, ("2026-11-30", "23851044202"): 240}
 
 FIELDS = ["Date", "Connector", "Connector name", "Data Source name", "Data Source id", "Currency",
           "Campaign ID", "Campaign Name", "Cost"]
@@ -236,9 +238,9 @@ def main() -> None:
     rows_v2 = []
     for r in rows:
         r = dict(r)
-        bump = V2_LATE_CHANGES.get((r["Date"], r["Campaign ID"]))
-        if bump:
-            r["Cost"] = money(cents(r["Cost"]) + bump)
+        bp = V2_LATE_CHANGES.get((r["Date"], r["Campaign ID"]))
+        if bp:
+            r["Cost"] = money(cents(r["Cost"]) + cents(r["Cost"]) * bp // 10000)
         rows_v2.append(r)
     write_csv(v2 / "funnel_rows.csv", FIELDS, rows_v2)
     pulled_v2 = {"meta-crv": "2026-12-04T14:02:00Z", "gads-crv": "2026-12-04T14:03:00Z", "ttd-crv": "2026-12-04T14:05:00Z"}

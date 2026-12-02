@@ -9,20 +9,20 @@
         "changed_rows",
         "change"
       ],
-      "hypothesis": "The re-pull changed a handful of rows at the very end of the month after finance had reviewed the sheet. Late reporting at month end is the likely cause, not a new campaign. The reviewed figure no longer matches the source.",
+      "hypothesis": "The re-pull changed a handful of rows at the very end of the month after the pre-close review. Late reporting at month end is the likely cause, not a new campaign. The reviewed figure no longer matches the source.",
       "question": "Can the reviewer compare the changed rows with the source and accept them, so the figure finance sees matches the current source?",
-      "fingerprint": "dd06aa207432d78e"
+      "fingerprint": "3b99a2472090f652"
     }
   ],
   "close_notes": [
     {
       "state": "as pulled",
-      "fingerprint": "76aecae47a526d4f",
+      "fingerprint": "ed8ac03324fb9f61",
       "text": "The sheet was ready, then a source changed after review. Until someone rechecks the re-pulled rows, the reviewed figures cannot go to finance."
     },
     {
       "state": "recheck accepted",
-      "fingerprint": "b732bf1d3fac4a74",
+      "fingerprint": "ae253a1f75c9493c",
       "text": "The re-pulled rows were compared and accepted. The sheet is ready for finance review again, on the current version of the data."
     }
   ]

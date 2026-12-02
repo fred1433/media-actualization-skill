@@ -52,6 +52,46 @@ def scenarios(v1, v2, all_decisions):
     b = copy.deepcopy(v1)
     b["notes"]["exception_notes"][0]["hypothesis"] = "About $7k is missing."
     yield "tampered note", b, None
+    # the counter-examples raised in review, each through both controllers
+    yield "truncation after mapping only", v1, [d for d in all_decisions if d["action"] == "map_campaign"]
+    b = copy.deepcopy(v1)
+    b["invoice"][0]["total_cents"] += 100000
+    yield "invoice off by a thousand, credit present", b, all_decisions
+    b = copy.deepcopy(v1)
+    b["documents"]["gads-bill-details"]["lines"][0]["Invoice ID"] = "GA-INV-0000001"
+    yield "bill details from another invoice", b, all_decisions
+    b = copy.deepcopy(v1)
+    b["documents"]["gads-bill-details"]["lines"][0]["Campaign ID"] = "99999999"
+    yield "bill details for another campaign", b, all_decisions
+    b = copy.deepcopy(v1)
+    b["invoice"].append(dict(b["invoice"][0], **{"Invoice ID": "GA-INV-5530178", "total_cents": 1000000}))
+    yield "second invoice line", b, all_decisions
+    b = copy.deepcopy(v1)
+    b["invoice"][0]["regulatory_cents"] = 1200
+    yield "regulatory costs", b, None
+    b = copy.deepcopy(v1)
+    b["agreement"]["lines"][0]["cap_cents"] = 1500000
+    over = ca.check(b, all_decisions)
+    amount = next(f["value"] for e in over["exceptions"] if e["kind"] == "io_overage" for f in e["facts"] if f["id"] == "over")
+    for extra in ({"choice": "seek client approval"}, {}, {"choice": "bill_with_approval", "amount_cents": amount, "approval_ref": " "},
+                  {"choice": "absorb", "amount_cents": amount}, {"choice": "cap", "amount_cents": amount},
+                  {"choice": "absorb", "amount_cents": amount + 1},
+                  {"choice": "bill_with_approval", "amount_cents": amount, "approval_ref": "email, 3 Dec"}):
+        yield f"overage {extra}", b, all_decisions + [dict({"action": "decide_overage", "line": "meta"}, **extra)]
+    b = copy.deepcopy(v1)
+    b["rows"].append(copy.deepcopy(next(r for r in b["rows"] if r["Data Source id"] == "ttd-crv")))
+    yield "duplicated campaign-day", b, all_decisions
+    b = copy.deepcopy(v1)
+    b["draft"] = None
+    b["rows"] = b["rows"][:500]
+    yield "pull of exactly the limit, no draft", b, None
+    yield "pull of exactly the limit, confirmed", b, [{"action": "confirm_row_count", "scope": "all", "rows": 500}]
+    b = copy.deepcopy(v1)
+    b["client"]["name"] = "The North Media Group"
+    yield "client name with common words", b, None
+    b = copy.deepcopy(b)
+    b["notes"]["exception_notes"][2]["question"] = "Did North sign off on the data line?"
+    yield "note naming the client", b, None
 
 
 @pytest.mark.skipif(NODE is None, reason="node is not installed")
@@ -60,4 +100,4 @@ def test_js_and_python_agree_on_every_scenario(v1, v2, all_decisions, tmp_path):
     for name, bundle, decisions in scenarios(v1, v2, all_decisions):
         assert js(tmp_path, bundle, decisions) == py(bundle, decisions), name
         n += 1
-    assert n >= 12
+    assert n >= 30

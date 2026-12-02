@@ -38,16 +38,16 @@ def test_truncation_is_seen_and_located(v1):
     assert fv(ex, "replay_rows") == len(v1["rows"])
     assert fv(ex, "missing_rows") == len(v1["rows"]) - 500
     assert fv(ex, "missing_to") == "2026-11-30"
-    assert fv(ex, "gap") == fv(ex, "replay_total") - fv(ex, "draft_total") > 0
+    assert fv(ex, "gap") == fv(ex, "full_total") - fv(ex, "received_total") > 0
 
 
-def test_a_capped_draft_that_happens_to_match_is_not_called_truncated(v1):
+def test_a_capped_draft_whose_totals_happen_to_match_is_still_cut(v1):
     res0 = ca.check(v1)
     for dl in v1["draft"]["lines"]:
         l = line(res0, dl["line"])
         if dl["kind"] == "media":
             dl["amount_cents"] = l["amount_cents"]
-    assert "truncated_result" not in kinds(ca.check(v1))
+    assert "truncated_result" in kinds(ca.check(v1))
 
 
 def test_all_decisions_make_it_ready_and_amounts_add_up(v1, all_decisions):
@@ -230,9 +230,9 @@ def test_io_overage_needs_a_decision_and_is_neither_billed_nor_trimmed_silently(
     ex = ex_of(res, "io_overage")
     assert ex["status"] == "decision_required" and res["status"] == "blocked"
     assert line(res, "meta")["amount_cents"] > 1500000
-    done = ca.check(v1, all_decisions + [{"action": "decide_overage", "line": "meta", "choice": "seek client approval"}])
-    assert ex_of(done, "io_overage")["status"] == "resolved"
-    assert done["footing"] == res["footing"]
+    asked = ca.check(v1, all_decisions + [{"action": "decide_overage", "line": "meta", "choice": "seek client approval"}])
+    assert ex_of(asked, "io_overage")["status"] == "decision_required" and asked["status"] == "blocked"
+    assert asked["footing"] == res["footing"]
 
 
 def test_source_modified_after_review_requires_recheck(v2):
@@ -240,7 +240,10 @@ def test_source_modified_after_review_requires_recheck(v2):
     ex = ex_of(res, "source_changed")
     assert ex["title"] == "Source updated after review. Recheck required."
     assert res["status"] == "recheck_required"
-    assert fv(ex, "changed_rows") == 2 and fv(ex, "change") == 3841 + 2477
+    before = {(d, c): v for d, c, v in v2["review"]["rows"]["meta-crv"]}
+    now = {(r["Date"], r["Campaign ID"]): r["cost_cents"] for r in v2["rows"] if r["Data Source id"] == "meta-crv"}
+    assert fv(ex, "changed_rows") == sum(1 for k in now if now[k] != before.get(k)) == 4
+    assert fv(ex, "change") == sum(now.values()) - sum(before.values()) > 0
     stale = ca.check(v2, v2["decisions"] + [{"action": "recheck_source", "source_id": "meta-crv", "rows_hash": "0" * 64}])
     assert stale["status"] == "recheck_required"
     ok = ca.check(v2, v2["decisions"] + [dict(ex["actions"][0]["params"], action="recheck_source")])

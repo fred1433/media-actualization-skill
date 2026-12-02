@@ -54,13 +54,24 @@ A note never closes an exception.
 
 Exceptions close only through a recorded decision in `decisions.json`:
 `use_row_level`, `attach_document`, `remove_line`, `map_campaign`,
-`decide_overage`, `recheck_source`. Rerun the script after each decision.
+`decide_overage`, `recheck_source`, `confirm_row_count`. Rerun the script after each
+decision.
+
+`decide_overage` needs an outcome and the amount the script printed:
+`"choice": "bill_with_approval"` with an `approval_ref` (the client's written
+approval), `"absorb"` (the agency absorbs it, out of the billable base) or `"cap"`
+(billed at the cap, the excess not billed this month). Asking the client is not an
+outcome: the line stays blocked until the answer is recorded.
 
 Stop and ask, do not guess, when:
-- a source is missing (`incomplete_scope`) or two reports overlap (`double_counted`);
+- a source is missing (`incomplete_scope`) or a campaign-day repeats inside a source (`double_counted`);
+- a pull has exactly a tool's default row limit (`possibly_truncated`): count the rows in the source;
+- the invoice differs from delivery and the credits on file (`invoice_gap`), or the month has more
+  than one Google Ads invoice line (`invoice_scope`): this version reconciles one;
 - amounts arrive in another currency (`mixed_currency`): the agreement has no conversion;
 - a line is above its IO cap (`io_overage`): the account lead decides, the script neither bills nor trims;
-- a credit has no bill details line with its month of service.
+- a credit has no bill details line with its month of service, from the same invoice and for a
+  campaign on this client's Google Ads line.
 
 Sources ending the month in different time zones are reported, never redistributed.
 

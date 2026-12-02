@@ -4,25 +4,49 @@
     "exception_notes": [
       {
         "exception_id": "truncated_result:draft",
-        "cites": ["draft_rows", "cap", "missing_from", "missing_to", "gap"],
-        "hypothesis": "The draft stopped exactly at the tool's default row limit, and every row it never saw sits at the end of the month. That pattern points to a cut table, not to lower delivery. The row-level replay covers every expected source, so the replayed figures are the ones to keep.",
+        "cites": [
+          "draft_rows",
+          "cap",
+          "missing_from",
+          "missing_to",
+          "gap",
+          "missing_unmapped"
+        ],
+        "hypothesis": "The draft stopped exactly at the tool's default row limit, and every row it never saw sits at the end of the month. That pattern points to a cut table, not to lower delivery. A few of those rows belong to the campaign the mapping table does not know: the same rows, seen from another exception, not another gap. The row-level replay covers every expected source, so the replayed figures are the ones to keep.",
         "question": "Who ran the draft, and from which saved prompt? If that prompt asks for an aggregated table, the shared skill should replace it with a row-level pull."
       },
       {
         "exception_id": "credit_without_period:gads-credit",
-        "cites": ["draft_credit", "invoice_total", "delivered", "gap", "service_month"],
+        "cites": [
+          "draft_credit",
+          "invoice_total",
+          "delivered",
+          "gap",
+          "service_month"
+        ],
         "hypothesis": "The invoice is lower than this month's delivery by the same amount the draft netted, while the campaign rows show no matching drop. That looks like a credit for an earlier month of service landing on this invoice. Netting it here would understate this month's media and lose the credit from the month it belongs to.",
         "question": "Can someone download the bill details for this invoice, so the credit's original month and campaign are on file before finance sees the sheet?"
       },
       {
         "exception_id": "double_fee:ttd-data",
-        "cites": ["line", "amount", "metric", "clause"],
+        "cites": [
+          "line",
+          "amount",
+          "metric",
+          "clause"
+        ],
         "hypothesis": "The draft adds the audience data on top of a DSP total that, under the cited terms, already includes licensed data. Billing both would charge the client for the same segments again. Nothing in the sample agreement allows a separate data charge.",
         "question": "Is there a side letter or rate card that allows a data mark-up for this client? If not, the separate line should go."
       },
       {
         "exception_id": "unassigned:23851044299",
-        "cites": ["campaign_id", "campaign_name", "rows", "first_day", "amount"],
+        "cites": [
+          "campaign_id",
+          "campaign_name",
+          "rows",
+          "first_day",
+          "amount"
+        ],
         "hypothesis": "The campaign started mid-month under a name that breaks the naming convention, and its identifier is missing from the mapping table. It is probably this client's work launched by hand, but the controller cannot assume that, so the spend stays visible under Unassigned instead of vanishing.",
         "question": "Which client and insertion order does this campaign belong to? Renaming it will not move the spend: only adding its identifier to the mapping table will."
       }
@@ -44,8 +68,13 @@
     "exception_notes": [
       {
         "exception_id": "source_changed:meta-crv",
-        "cites": ["reviewed_at", "pulled_at", "changed_rows", "change"],
-        "hypothesis": "The re-pull changed a handful of rows at the very end of the month after finance had reviewed the sheet. Late reporting at month end is the likely cause, not a new campaign. The reviewed figure no longer matches the source.",
+        "cites": [
+          "reviewed_at",
+          "pulled_at",
+          "changed_rows",
+          "change"
+        ],
+        "hypothesis": "The re-pull changed a handful of rows at the very end of the month after the pre-close review. Late reporting at month end is the likely cause, not a new campaign. The reviewed figure no longer matches the source.",
         "question": "Can the reviewer compare the changed rows with the source and accept them, so the figure finance sees matches the current source?"
       }
     ],
