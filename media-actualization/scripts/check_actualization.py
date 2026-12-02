@@ -371,7 +371,7 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
                               fact("diff", "Difference", ln["amount_cents"] - dl["amount_cents"], "cents")],
                              "The billed amount is the replayed amount. A draft that differs is retired, not averaged.",
                              "Retire the draft figure.",
-                             [{"action": "use_row_level", "label": "Rebuild from row-level data", "params": {}}])
+                             [{"action": "use_row_level", "label": "Retire the draft totals", "params": {}}])
                     if draft_discarded:
                         resolve(ex, "Draft figure retired by a recorded decision.")
                     ln["flags"].append(ex["id"])
@@ -560,7 +560,7 @@ def check(bundle: dict, decisions: list | None = None) -> dict:
         notices.append({"id": "mixed_timezones", "title": "Sources end the month in different time zones",
                         "facts": [fact(f"tz_{i}", label, z, "text") for i, (label, z) in enumerate(zones)],
                         "text": "Each source is dated in its own time zone and nothing is redistributed between days. "
-                                "If one cutoff is needed, ask for a The Trade Desk connection set to the billing time zone: "
+                                "If one cutoff is needed, ask for The Trade Desk connection to be set to the billing time zone: "
                                 "an existing connection's report time zone cannot be changed."})
 
     # footing
